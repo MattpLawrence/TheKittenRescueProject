@@ -13,6 +13,7 @@ import { CommonService } from './common/services/common.service';
 export class AppComponent extends BaseComponent implements OnInit, AfterViewInit {
   title = 'the-kitten-rescue-project';
   private observedRoots = new WeakSet<Node>();
+  showDonateButton = true;
 
   constructor(
     private authService: AuthService,
@@ -23,10 +24,19 @@ export class AppComponent extends BaseComponent implements OnInit, AfterViewInit
   ngOnInit(): void {
     this.initAuthTokenTimer();
     this.initStep();
+    this.initDonateButtonVisibility();
   }
 
   ngAfterViewInit(): void {
     this.initGivebutterIframe();
+  }
+
+  initDonateButtonVisibility(): void {
+    this.router.events.subscribe((event: any) => {
+      if (event instanceof NavigationEnd) {
+        this.showDonateButton = !event.url.includes('/donate');
+      }
+    });
   }
 
   initGivebutterIframe(): void {

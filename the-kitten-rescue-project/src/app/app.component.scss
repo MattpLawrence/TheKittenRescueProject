@@ -1,33 +1,61 @@
 @import '../styles.scss';
 
-app-landing-page{
+app-landing-page {
   display: block;
   width: 100vw;
 }
 
-.mainContainer{
+.mainContainer {
   //hide nav menu in mobile
   overflow-x: hidden;
-  
-  app-adopt-page{
+
+  app-adopt-page {
     height: 100%;
   }
 }
 
-app-contact-page{
+app-contact-page {
   min-height: calc(100vh - 8rem);
 }
 
-.routerContainer{
+.routerContainer {
   //compensate for fixed header
   border-top: 6rem solid $colorPrimary;
   min-height: calc(100vh - 9rem);
-  
+
 }
 
-@media only screen and (max-width: $breakpointMedium){
+.donateButton {
+  background-color: $colorPrimary !important;
+  color: $colorPrimaryText !important;
+  position: fixed;
+  bottom: 4rem;
+  right: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem !important;
+  border-radius: 50px !important;
+  font-size: 1.125rem;
+  font-weight: 500 !important;
+  box-shadow: 0 4px 12px rgba(123, 111, 211, 0.3) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+
+    margin-bottom: 0.25rem;
+  }
+
+  &:hover {
+    background-color: $colorPrimaryHover !important;
+    box-shadow: 0 6px 16px rgba(123, 111, 211, 0.4) !important;
+  }
+}
+
+@media only screen and (max-width: $breakpointMedium) {
+
   //compensate for fixed footer
-  .routerContainer{
+  .routerContainer {
     margin-bottom: 3rem;
   }
 

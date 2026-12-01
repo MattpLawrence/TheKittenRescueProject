@@ -3,6 +3,9 @@
   <div class="routerContainer">
     <router-outlet></router-outlet>
   </div>
-  <givebutter-widget id="LPkaZR"></givebutter-widget>
+  <button *ngIf="showDonateButton" mat-raised-button class="donateButton" routerLink="/donate">
+    <mat-icon>card_giftcard</mat-icon>
+    Donate
+  </button>
   <app-footer></app-footer>
 </div>
