@@ -19,7 +19,7 @@ export interface AdoptionFormPost {
 
 export interface AdopterForm {
   petName: string,
-  hasOtherRequest: boolean,
+  hasOtherRequest: 'Yes' | 'No',
   otherNameRequest?: string,
   adopterFirstName: string,
   adopterLastName: string,

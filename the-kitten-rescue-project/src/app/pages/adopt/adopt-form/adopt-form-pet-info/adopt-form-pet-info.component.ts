@@ -90,16 +90,16 @@ export class AdoptFormPetInfoComponent extends BaseComponent implements OnInit {
   }
 
   initForm = () => {
+    // First, check localStorage immediately
+    let storedObject = localStorage.getItem("petForm")
+    if (storedObject != null && storedObject != undefined) {
+      this.repopulateForm(JSON.parse(storedObject))
+    }
+
+    // Then subscribe to subject for any updates
     this.commonService.getPetFormSubject().pipe(takeUntil(this.ngUnsubscribe)).subscribe(res => {
       if (res != undefined) {
         this.repopulateForm(res)
-      } else {
-        //look for session storage
-        let storedObject = localStorage.getItem("petForm")
-
-        if (storedObject != null && storedObject != undefined) {
-          this.repopulateForm(JSON.parse(storedObject))
-        }
       }
     })
   }
@@ -220,7 +220,7 @@ export class AdoptFormPetInfoComponent extends BaseComponent implements OnInit {
     let isAggressive = petForm.shownAggression == 'Yes' ? '<h3 style="color: orange;"> Answered "Yes" To Having Aggressive Pets</h3>' : '';
     let hasSmokers = homeForm.hasSmokers == 'Yes' ? '<h3 style="color: orange;"> Answered "Yes" To Having Smokers In The House</h3>' : '';
     let isPresent = '';
-    let otherRequest = adopterForm.hasOtherRequest == true ? `<h3> Additional Request</h3>${adopterForm.otherNameRequest}` : '';
+    let otherRequest = adopterForm.hasOtherRequest === 'Yes' ? `<h3> Additional Request</h3>${adopterForm.otherNameRequest}` : '';
 
     if (petForm.adoptReason == 'Gift') isPresent = '<h3 style="color: orange;"> Answered "Yes" To Being A Present</h3>'
     else if (petForm.adoptReason == 'Mouser') {

@@ -67,6 +67,7 @@ export class AdoptFormAdopterInfoComponent extends BaseComponent implements OnIn
     this.initParams();
     this.initPetList();
     this.initBreakpoints();
+    this.initForm();
     this.setPetNameFromUrl();
   }
 
@@ -113,17 +114,16 @@ export class AdoptFormAdopterInfoComponent extends BaseComponent implements OnIn
   }
 
   initForm = () => {
+    // First, check localStorage immediately
+    let storedObject = localStorage.getItem("adopterForm")
+    if (storedObject != null && storedObject != undefined) {
+      this.repopulateForm(JSON.parse(storedObject))
+    }
+
+    // Then subscribe to subject for any updates
     this.commonService.getAdopterFormSubject().pipe(takeUntil(this.ngUnsubscribe)).subscribe(res => {
       if (res != undefined) {
         this.repopulateForm(res)
-      } else {
-        //look for session storage
-        let storedObject = localStorage.getItem("adopterForm")
-
-        if (storedObject != null && storedObject != null) {
-          this.repopulateForm(JSON.parse(storedObject))
-
-        }
       }
     })
     // Set petName from URL parameter if available (for text input, use value directly)

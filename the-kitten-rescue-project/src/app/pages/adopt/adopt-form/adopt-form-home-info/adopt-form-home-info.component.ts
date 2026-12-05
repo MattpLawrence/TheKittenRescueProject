@@ -63,16 +63,16 @@ export class AdoptFormHomeInfoComponent extends BaseComponent implements OnInit 
   }
 
   initForm = () => {
+    // First, check localStorage immediately
+    let storedObject = localStorage.getItem("homeForm")
+    if (storedObject != null && storedObject != undefined) {
+      this.repopulateForm(JSON.parse(storedObject))
+    }
+
+    // Then subscribe to subject for any updates
     this.commonService.getHomeFormSubject().pipe(takeUntil(this.ngUnsubscribe)).subscribe(res => {
       if (res != undefined) {
         this.repopulateForm(res)
-      } else {
-        //look for session storage
-        let storedObject = localStorage.getItem("homeForm")
-        console.log(storedObject)
-        if (storedObject != null && storedObject != null) {
-          this.repopulateForm(JSON.parse(storedObject))
-        }
       }
     })
   }

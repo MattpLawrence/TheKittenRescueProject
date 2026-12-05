@@ -18,6 +18,13 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
 
+## Adoption applications
+
+Applications are sent through EmailJS. Choosing "Yes" for additional cats includes
+the additional information in the application's email body. Adopter answers are
+restored from the shared form state or local storage when returning to the first
+step.
+
 ## Running end-to-end tests
 
 Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
